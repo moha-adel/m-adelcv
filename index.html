@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد عادل أمين - السيرة الذاتية</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" />
+  <!-- AOS Animation -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+
+<style>
+/* ============================
+   ROOT VARIABLES & RESET
+   ============================ */
+:root {
+  --primary:      #0d2b55;
+  --primary-light:#1a4a8a;
+  --gold:         #c9a84c;
+  --gold-light:   #e8c97a;
+  --white:        #ffffff;
+  --light-bg:     #f4f6fb;
+  --text-dark:    #1a2340;
+  --text-mid:     #4a5778;
+  --text-light:   #8898b8;
+  --adobe-red:    #e8392b;
+  --adobe-light:  #fdf0ef;
+  --ms-blue:      #185abd;
+  --ms-light:     #eef3fd;
+  --card-shadow:  0 8px 32px rgba(13,43,85,0.10);
+  --hover-shadow: 0 16px 48px rgba(13,43,85,0.18);
+  --radius:       16px;
+  --transition:   all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo','Tajawal',sans-serif;background:var(--white);color:var(--text-dark);overflow-x:hidden;direction:rtl}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%}
+
+/* ============================
+   NAVBAR
+   ============================ */
+#navbar{position:fixed;top:0;right:0;left:0;z-index:1000;background:transparent;transition:var(--transition);padding:1rem 0}
+#navbar.scrolled{background:var(--primary);box-shadow:0 4px 24px rgba(13,43,85,0.25);padding:0.6rem 0}
+.nav-container{max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:1.4rem;font-weight:900;color:var(--gold)}
+.nav-links{display:flex;gap:0.4rem}
+.nav-links a{color:rgba(255,255,255,0.85);font-size:0.92rem;font-weight:600;padding:0.45rem 1rem;border-radius:50px;transition:var(--transition)}
+.nav-links a:hover{background:rgba(201,168,76,0.18);color:var(--gold)}
+.nav-toggle{display:none;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer}
+
+/* ============================
+   HERO SECTION
+   ============================ */
+#hero{min-height:100vh;background:linear-gradient(135deg,var(--primary) 0%,#091e40 55%,#1a4a8a 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.hero-bg-shapes .shape{position:absolute;border-radius:50%;opacity:0.08;background:var(--gold)}
+.shape-1{width:500px;height:500px;top:-120px;left:-150px;animation:float 7s ease-in-out infinite}
+.shape-2{width:300px;height:300px;bottom:-60px;right:-80px;animation:float 5s ease-in-out infinite reverse}
+.shape-3{width:180px;height:180px;top:50%;left:60%;animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.04)}}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.2rem;padding:2rem}
+
+/* --- صورة الشخصية --- */
+.hero-avatar-wrapper{position:relative;width:160px;height:160px;margin-bottom:0.5rem}
+
+/*
+  ============================================================
+  📸 مكان صورتك الشخصية
+  ============================================================
+  الصورة موجودة هنا ↓  داخل .hero-avatar
+  لو عندك صورة:
+    1. احذف السطر:  <i class="fas fa-user-tie"></i>
+    2. وحط مكانه:   <img src="صورتك.jpg" alt="محمد عادل أمين" />
+  ============================================================
+*/
+.hero-avatar{
+  width:160px;height:160px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:4.5rem;color:var(--primary);position:relative;z-index:2;
+  overflow:hidden;   /* مهم عشان الصورة تبقى دايرة */
+  box-shadow:0 0 0 5px rgba(201,168,76,0.3), 0 8px 32px rgba(0,0,0,0.3)
+}
+.hero-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hero-avatar-ring{position:absolute;inset:-12px;border-radius:50%;border:3px dashed var(--gold);opacity:0.5;animation:spin 18s linear infinite;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.hero-name{font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--white);text-shadow:0 2px 16px rgba(0,0,0,0.3)}
+.hero-title{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--gold-light);font-weight:600;min-height:2rem}
+.cursor{display:inline-block;animation:blink 0.8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:0.7rem}
+.badge{background:rgba(255,255,255,0.1);border:1px solid rgba(201,168,76,0.4);color:var(--gold-light);font-size:0.88rem;font-weight:600;padding:0.45rem 1.1rem;border-radius:50px;display:flex;align-items:center;gap:0.4rem;backdrop-filter:blur(4px);transition:var(--transition)}
+.badge:hover{background:rgba(201,168,76,0.2);transform:translateY(-2px)}
+.hero-btn{margin-top:0.5rem;display:inline-flex;align-items:center;gap:0.5rem;background:var(--gold);color:var(--primary);font-weight:800;font-size:1rem;padding:0.8rem 2.2rem;border-radius:50px;box-shadow:0 4px 24px rgba(201,168,76,0.4);transition:var(--transition)}
+.hero-btn:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 8px 32px rgba(201,168,76,0.5)}
+.scroll-indicator{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%)}
+.scroll-dot{width:28px;height:48px;border:2px solid rgba(255,255,255,0.4);border-radius:20px;position:relative}
+.scroll-dot::before{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:6px;height:10px;background:var(--gold);border-radius:3px;animation:scrollDown 2s ease-in-out infinite}
+@keyframes scrollDown{0%{top:8px;opacity:1}80%{top:26px;opacity:0}100%{top:8px;opacity:0}}
+
+/* ============================
+   SECTION COMMONS
+   ============================ */
+.section{padding:5rem 0}
+.section-alt{background:var(--light-bg)}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section-header{text-align:center;margin-bottom:3rem}
+.section-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:900;color:var(--primary);position:relative;display:inline-block}
+.section-title::before{content:'';position:absolute;bottom:-4px;right:0;width:50%;height:4px;background:var(--gold);border-radius:2px}
+.section-line{width:70px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);margin:1rem auto 0;border-radius:2px}
+.sub-title{font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.5rem}
+.sub-title::before{content:'';display:inline-block;width:5px;height:24px;background:var(--gold);border-radius:3px}
+
+/* ============================
+   ABOUT SECTION
+   ============================ */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem}
+.about-card{background:var(--white);border-radius:var(--radius);padding:1.5rem 1.8rem;display:flex;align-items:center;gap:1.2rem;box-shadow:var(--card-shadow);border:1px solid rgba(13,43,85,0.06);transition:var(--transition)}
+.about-card:hover{transform:translateY(-5px);box-shadow:var(--hover-shadow);border-color:var(--gold)}
+.about-icon{width:54px;height:54px;min-width:54px;border-radius:50%;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:var(--gold)}
+.about-label{display:block;font-size:0.8rem;color:var(--text-light);font-weight:600;margin-bottom:0.2rem}
+.about-value{display:block;font-size:1.05rem;font-weight:800;color:var(--primary)}
+
+/* ============================
+   EDUCATION SECTION
+   ============================ */
+.edu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;justify-items:center}
+.edu-card{background:var(--white);border-radius:var(--radius);padding:2.5rem 2rem;text-align:center;box-shadow:var(--card-shadow);border:1px solid rgba(13,43,85,0.06);position:relative;transition:var(--transition);max-width:400px;width:100%}
+.edu-card:hover{transform:translateY(-8px);box-shadow:var(--hover-shadow)}
+.edu-card.current{border:2px solid var(--gold)}
+.edu-icon{width:70px;height:70px;margin:0 auto 1rem;border-radius:50%;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);display:flex;align-items:center;justify-content:center;font-size:1.8rem;color:var(--gold)}
+.edu-year{font-size:0.9rem;font-weight:700;color:var(--gold);background:rgba(201,168,76,0.1);border:1px solid var(--gold);display:inline-block;padding:0.2rem 1rem;border-radius:50px;margin-bottom:0.8rem}
+.edu-degree{font-size:1.25rem;font-weight:900;color:var(--primary);margin-bottom:0.5rem}
+.edu-desc{font-size:0.95rem;color:var(--text-mid)}
+.edu-badge-current{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--primary);font-size:0.75rem;font-weight:800;padding:0.25rem 0.8rem;border-radius:50px}
+
+/* ============================
+   TIMELINE
+   ============================ */
+.timeline{position:relative;padding:1rem 0}
+.timeline::before{content:'';position:absolute;top:0;bottom:0;right:50%;transform:translateX(50%);width:3px;background:linear-gradient(to bottom,var(--gold),var(--primary-light));border-radius:2px}
+.timeline-item{display:flex;justify-content:flex-end;padding-left:55%;margin-bottom:2.5rem;position:relative}
+.timeline-item:nth-child(even){justify-content:flex-start;padding-left:0;padding-right:55%}
+.timeline-dot{position:absolute;right:50%;top:1.2rem;transform:translateX(50%);width:44px;height:44px;border-radius:50%;background:var(--primary);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;z-index:2;transition:var(--transition)}
+.timeline-item:hover .timeline-dot{background:var(--gold);color:var(--primary);transform:translateX(50%) scale(1.15)}
+.timeline-card{background:var(--white);border-radius:var(--radius);padding:1.5rem 1.8rem;box-shadow:var(--card-shadow);border:1px solid rgba(13,43,85,0.06);transition:var(--transition);max-width:430px;width:100%}
+.timeline-card:hover{transform:translateY(-5px);box-shadow:var(--hover-shadow);border-color:rgba(201,168,76,0.4)}
+.timeline-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.4rem}
+.timeline-company{font-size:1.1rem;font-weight:900;color:var(--primary)}
+.timeline-period{font-size:0.82rem;color:var(--gold);font-weight:700;display:flex;align-items:center;gap:0.3rem;white-space:nowrap}
+.timeline-location{font-size:0.85rem;color:var(--text-light);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.3rem}
+.timeline-role{font-size:0.97rem;font-weight:700;color:var(--text-mid);margin-bottom:1rem;padding-bottom:0.8rem;border-bottom:1px dashed #dde3f0}
+.timeline-tools{display:flex;flex-wrap:wrap;gap:0.5rem}
+.tool-badge{font-size:0.78rem;font-weight:700;padding:0.3rem 0.8rem;border-radius:50px;display:flex;align-items:center;gap:0.3rem;transition:var(--transition)}
+.tool-badge.adobe{background:var(--adobe-light);color:var(--adobe-red);border:1px solid rgba(232,57,43,0.25)}
+.tool-badge.adobe:hover{background:var(--adobe-red);color:var(--white)}
+.tool-badge.microsoft{background:var(--ms-light);color:var(--ms-blue);border:1px solid rgba(24,90,189,0.25)}
+.tool-badge.microsoft:hover{background:var(--ms-blue);color:var(--white)}
+
+/* ============================
+   SKILLS
+   ============================ */
+.skills-progress-list{display:flex;flex-direction:column;gap:1.3rem;max-width:700px}
+.skill-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem}
+.skill-name{font-size:1rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:0.5rem}
+.skill-name i{color:var(--gold)}
+.skill-percent{font-size:0.9rem;font-weight:800;color:var(--gold)}
+.progress-bar{height:10px;background:rgba(13,43,85,0.1);border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--primary) 0%,var(--gold) 100%);border-radius:10px;transition:width 1.5s cubic-bezier(0.4,0,0.2,1)}
+
+/* ============================
+   SOFTWARE GRID
+   ============================ */
+.software-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.4rem}
+.software-card{border-radius:var(--radius);padding:2rem 1.2rem;text-align:center;box-shadow:var(--card-shadow);transition:var(--transition);cursor:default;border:1px solid transparent}
+.software-card:hover{transform:translateY(-8px) scale(1.03);box-shadow:var(--hover-shadow)}
+.adobe-card{background:var(--white);border-top:4px solid var(--adobe-red)}
+.adobe-card:hover{border-color:var(--adobe-red)}
+.microsoft-card{background:var(--white);border-top:4px solid var(--ms-blue)}
+.microsoft-card:hover{border-color:var(--ms-blue)}
+.software-logo{width:60px;height:60px;margin:0 auto 1rem;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.adobe-card .software-logo{background:rgba(232,57,43,0.1);color:var(--adobe-red)}
+.microsoft-card .software-logo{background:rgba(24,90,189,0.1);color:var(--ms-blue)}
+.software-card h4{font-size:1rem;font-weight:900;color:var(--primary);margin-bottom:0.4rem}
+.software-card p{font-size:0.8rem;color:var(--text-mid);margin-bottom:0.8rem;line-height:1.5}
+.software-stars{color:var(--gold);font-size:0.85rem;display:flex;justify-content:center;gap:2px}
+
+/* ============================
+   LANGUAGES
+   ============================ */
+.languages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;justify-items:center}
+.lang-card{background:var(--white);border-radius:var(--radius);padding:2.5rem 2rem;text-align:center;box-shadow:var(--card-shadow);border:1px solid rgba(13,43,85,0.06);transition:var(--transition);max-width:300px;width:100%}
+.lang-card:hover{transform:translateY(-8px);box-shadow:var(--hover-shadow);border-color:var(--gold)}
+.lang-icon{width:65px;height:65px;margin:0 auto 1.2rem;border-radius:50%;background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);display:flex;align-items:center;justify-content:center;font-size:1.7rem;color:var(--gold)}
+.lang-name{font-size:1.2rem;font-weight:900;color:var(--primary);margin-bottom:1rem}
+.lang-circles{display:flex;justify-content:center;gap:0.5rem;margin-bottom:0.8rem}
+.circle{width:18px;height:18px;border-radius:50%;display:inline-block;border:2px solid var(--gold)}
+.circle.filled{background:var(--gold)}
+.circle.empty{background:transparent}
+.lang-level{font-size:0.95rem;font-weight:700;color:var(--text-mid)}
+
+/* ============================
+   FOOTER
+   ============================ */
+#footer{background:linear-gradient(135deg,var(--primary) 0%,#091e40 100%);color:rgba(255,255,255,0.85);text-align:center;padding:3rem 2rem}
+.footer-name{font-size:1.5rem;font-weight:900;color:var(--gold);margin-bottom:0.3rem}
+.footer-role{font-size:0.95rem;color:rgba(255,255,255,0.6);margin-bottom:1.2rem}
+.footer-contact{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.footer-contact span{display:flex;align-items:center;gap:0.4rem;font-size:0.9rem;color:var(--gold-light)}
+.footer-copy{font-size:0.8rem;color:rgba(255,255,255,0.4)}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media(max-width:900px){
+  .timeline::before{right:22px;transform:none}
+  .timeline-item,.timeline-item:nth-child(even){justify-content:flex-start;padding-left:70px;padding-right:0}
+  .timeline-dot,.timeline-item:nth-child(even) .timeline-dot{right:auto;left:0;transform:none}
+  .timeline-item:hover .timeline-dot{transform:scale(1.15)}
+  .timeline-card{max-width:100%}
+}
+@media(max-width:700px){
+  .nav-links{display:none;flex-direction:column;position:absolute;top:100%;right:0;left:0;background:var(--primary);padding:1rem;gap:0.3rem}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .about-grid{grid-template-columns:1fr}
+  .software-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+  .section{padding:3.5rem 0}
+  .hero-name{font-size:1.7rem}
+  .software-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">محمد عادل أمين</div>
+    <ul class="nav-links">
+      <li><a href="#hero">الرئيسية</a></li>
+      <li><a href="#about">البيانات</a></li>
+      <li><a href="#education">المؤهلات</a></li>
+      <li><a href="#experience">الخبرات</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#languages">اللغات</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="قائمة التنقل">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== HERO SECTION ===== -->
+<section id="hero">
+  <div class="hero-bg-shapes">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+  <div class="hero-content">
+
+    <div class="hero-avatar-wrapper" data-aos="zoom-in" data-aos-duration="900">
+      <div class="hero-avatar">
+
+        <!-- ============================================================
+             📸 مكان صورتك الشخصية — اقرأ التعليمات دي
+             ============================================================
+             الوضع الحالي: أيقونة شخص بدلاً من صورة
+
+             لو عايز تضيف صورتك الشخصية، افعل خطوتين بس:
+             1. احذف السطر ده ↓
+                <i class="fas fa-user-tie"></i>
+             2. وحط مكانه السطر ده (غيّر اسم الملف):
+                <img src="my-photo.jpg" alt="محمد عادل أمين" />
+
+             ملاحظة: الصورة لازم تكون في نفس فولدر الملف ده
+             ============================================================ -->
+        <img src="https://blogger.googleusercontent.com/img/a/AVvXsEiCSsuR6S5tsUcLdWPc79vxrljT3vqQuyn5NrVwmd2Hhf1O-We7eRvSqcLnaOvYUUFZj93x-Pd-T_HZk0k4oEEeeTpbrBEW_rkk3EPOz-vVqq34KIwU9saHSjvM6Hs8ZuLsb6JmnZi8PzkQP-jr0mStVkvCc8AKKHANx-aqQwiWkOYNHf5IidkYRE0O_FA" alt="محمد عادل أمين" />
+
+      </div>
+      <div class="hero-avatar-ring"></div>
+    </div>
+
+    <h1 class="hero-name" data-aos="fade-up" data-aos-delay="200">محمد عادل أمين</h1>
+    <p class="hero-title" data-aos="fade-up" data-aos-delay="350">
+      <span class="typed-text"></span><span class="cursor">|</span>
+    </p>
+    <div class="hero-badges" data-aos="fade-up" data-aos-delay="500">
+      <span class="badge"><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</span>
+      <span class="badge"><i class="fas fa-phone"></i> 01119871227</span>
+      <span class="badge"><i class="fas fa-flag"></i> مصري</span>
+    </div>
+    <a href="#about" class="hero-btn" data-aos="fade-up" data-aos-delay="650">
+      <i class="fas fa-chevron-down"></i> تعرّف عليّ
+    </a>
+  </div>
+  <div class="scroll-indicator"><div class="scroll-dot"></div></div>
+</section>
+
+<!-- ===== ABOUT SECTION ===== -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">البيانات الشخصية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-card" data-aos="fade-right" data-aos-delay="100">
+        <div class="about-icon"><i class="fas fa-birthday-cake"></i></div>
+        <div class="about-info">
+          <span class="about-label">تاريخ الميلاد</span>
+          <span class="about-value">23 / 7 / 1982</span>
+        </div>
+      </div>
+      <div class="about-card" data-aos="fade-right" data-aos-delay="180">
+        <div class="about-icon"><i class="fas fa-heart"></i></div>
+        <div class="about-info">
+          <span class="about-label">الحالة الاجتماعية</span>
+          <span class="about-value">متزوج</span>
+        </div>
+      </div>
+      <div class="about-card" data-aos="fade-left" data-aos-delay="100">
+        <div class="about-icon"><i class="fas fa-flag"></i></div>
+        <div class="about-info">
+          <span class="about-label">الجنسية</span>
+          <span class="about-value">مصري</span>
+        </div>
+      </div>
+      <div class="about-card" data-aos="fade-left" data-aos-delay="180">
+        <div class="about-icon"><i class="fas fa-phone-alt"></i></div>
+        <div class="about-info">
+          <span class="about-label">رقم الموبايل</span>
+          <span class="about-value" dir="ltr">01119871227</span>
+        </div>
+      </div>
+      <div class="about-card" data-aos="fade-right" data-aos-delay="260">
+        <div class="about-icon"><i class="fas fa-home"></i></div>
+        <div class="about-info">
+          <span class="about-label">محل الإقامة</span>
+          <span class="about-value">القاهرة</span>
+        </div>
+      </div>
+      <div class="about-card" data-aos="fade-left" data-aos-delay="260">
+        <div class="about-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="about-info">
+          <span class="about-label">التخصص</span>
+          <span class="about-value">تقنية التعليم الإلكتروني</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EDUCATION SECTION ===== -->
+<section id="education" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">المؤهلات العلمية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-cards">
+      <div class="edu-card" data-aos="flip-left" data-aos-delay="100">
+        <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="edu-year">2001</div>
+        <h3 class="edu-degree">معهد فني تجاري</h3>
+        <p class="edu-desc">تخرّج من المعهد الفني التجاري عام 2001</p>
+      </div>
+      <div class="edu-card current" data-aos="flip-left" data-aos-delay="250">
+        <div class="edu-icon"><i class="fas fa-university"></i></div>
+        <div class="edu-year">جاري</div>
+        <h3 class="edu-degree">كلية التربية</h3>
+        <p class="edu-desc">قسم تكنولوجيا التعليم الرقمي — حالياً</p>
+        <span class="edu-badge-current">دراسة حالية</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE SECTION ===== -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">الخبرات العملية</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">دليل لتقنية المعلومات</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2020 – حتى الآن</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> مصر</div>
+          <p class="timeline-role">إنتاج محتوى التعليم الإلكتروني</p>
+          <div class="timeline-tools">
+            <span class="tool-badge adobe"><i class="fas fa-film"></i> Animate</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="tool-badge adobe"><i class="fas fa-headphones"></i> Audition</span>
+            <span class="tool-badge adobe"><i class="fas fa-magic"></i> After Effects</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-left" data-aos-delay="150">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">مبرة بني هاجر الخيرية</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2016 – 2019</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> الكويت</div>
+          <p class="timeline-role">موظف استقبال</p>
+          <div class="timeline-tools">
+            <span class="tool-badge microsoft"><i class="fas fa-file-word"></i> Word</span>
+            <span class="tool-badge microsoft"><i class="fas fa-file-excel"></i> Excel</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">مكتب خير وفرق للطباعة والتصوير</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2015 – 2016</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> الكويت</div>
+          <p class="timeline-role">موظف</p>
+          <div class="timeline-tools">
+            <span class="tool-badge microsoft"><i class="fas fa-file-word"></i> Word</span>
+            <span class="tool-badge microsoft"><i class="fas fa-file-excel"></i> Excel</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-left" data-aos-delay="250">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">جي إن إس (GNS)</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2010 – 2014</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> مصر</div>
+          <p class="timeline-role">إنتاج محتوى التعليم الإلكتروني</p>
+          <div class="timeline-tools">
+            <span class="tool-badge adobe"><i class="fas fa-film"></i> Animate</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="tool-badge adobe"><i class="fas fa-headphones"></i> Audition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">شور</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2009 – 2010</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> مصر</div>
+          <p class="timeline-role">إنتاج محتوى التعليم الإلكتروني</p>
+          <div class="timeline-tools">
+            <span class="tool-badge adobe"><i class="fas fa-film"></i> Animate</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="tool-badge adobe"><i class="fas fa-headphones"></i> Audition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-left" data-aos-delay="350">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">جي إن إس (GNS)</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2008 – 2009</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> مصر</div>
+          <p class="timeline-role">إنتاج محتوى التعليم الإلكتروني</p>
+          <div class="timeline-tools">
+            <span class="tool-badge adobe"><i class="fas fa-film"></i> Animate</span>
+            <span class="tool-badge adobe"><i class="fas fa-image"></i> Photoshop</span>
+            <span class="tool-badge adobe"><i class="fas fa-headphones"></i> Audition</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item" data-aos="fade-right" data-aos-delay="400">
+        <div class="timeline-dot"><i class="fas fa-briefcase"></i></div>
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <h3 class="timeline-company">سلطان أسد محمد للتجارة والمقاولات</h3>
+            <span class="timeline-period"><i class="fas fa-calendar-alt"></i> 2005 – 2008</span>
+          </div>
+          <div class="timeline-location"><i class="fas fa-map-marker-alt"></i> الكويت</div>
+          <p class="timeline-role">سكرتارية</p>
+          <div class="timeline-tools">
+            <span class="tool-badge microsoft"><i class="fas fa-file-word"></i> Word</span>
+            <span class="tool-badge microsoft"><i class="fas fa-file-excel"></i> Excel</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS SECTION ===== -->
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">المهارات والبرامج</h2>
+      <div class="section-line"></div>
+    </div>
+    <h3 class="sub-title" data-aos="fade-up" data-aos-delay="80">المهارات الشخصية</h3>
+    <div class="skills-progress-list">
+      <div class="skill-item" data-aos="fade-right" data-aos-delay="100">
+        <div class="skill-info">
+          <span class="skill-name"><i class="fas fa-desktop"></i> التعامل مع الكمبيوتر</span>
+          <span class="skill-percent">90%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="90"></div></div>
+      </div>
+      <div class="skill-item" data-aos="fade-right" data-aos-delay="180">
+        <div class="skill-info">
+          <span class="skill-name"><i class="fas fa-keyboard"></i> الكتابة السريعة</span>
+          <span class="skill-percent">85%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-item" data-aos="fade-right" data-aos-delay="260">
+        <div class="skill-info">
+          <span class="skill-name"><i class="fas fa-users"></i> التعامل مع الزملاء</span>
+          <span class="skill-percent">95%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" data-width="95"></div></div>
+      </div>
+    </div>
+
+    <h3 class="sub-title" data-aos="fade-up" data-aos-delay="80" style="margin-top:3rem;">البرامج التقنية</h3>
+    <div class="software-grid">
+      <div class="software-card adobe-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="software-logo"><i class="fas fa-magic"></i></div>
+        <h4>After Effects</h4>
+        <p>تحرير الفيديو والمؤثرات البصرية</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+        </div>
+      </div>
+      <div class="software-card adobe-card" data-aos="zoom-in" data-aos-delay="160">
+        <div class="software-logo"><i class="fas fa-image"></i></div>
+        <h4>Photoshop</h4>
+        <p>تصميم وتحرير الصور</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="software-card adobe-card" data-aos="zoom-in" data-aos-delay="220">
+        <div class="software-logo"><i class="fas fa-headphones-alt"></i></div>
+        <h4>Audition</h4>
+        <p>تحرير وإنتاج الصوت</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+      </div>
+      <div class="software-card adobe-card" data-aos="zoom-in" data-aos-delay="280">
+        <div class="software-logo"><i class="fas fa-film"></i></div>
+        <h4>Animate</h4>
+        <p>إنتاج المحتوى التفاعلي</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="software-card microsoft-card" data-aos="zoom-in" data-aos-delay="340">
+        <div class="software-logo"><i class="fas fa-file-word"></i></div>
+        <h4>Word</h4>
+        <p>معالجة النصوص والوثائق</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+      </div>
+      <div class="software-card microsoft-card" data-aos="zoom-in" data-aos-delay="400">
+        <div class="software-logo"><i class="fas fa-file-excel"></i></div>
+        <h4>Excel</h4>
+        <p>الجداول والبيانات الإحصائية</p>
+        <div class="software-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LANGUAGES SECTION ===== -->
+<section id="languages" class="section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <h2 class="section-title">اللغات</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="languages-grid">
+      <div class="lang-card" data-aos="flip-up" data-aos-delay="100">
+        <div class="lang-icon"><i class="fas fa-language"></i></div>
+        <h3 class="lang-name">اللغة العربية</h3>
+        <div class="lang-circles">
+          <span class="circle filled"></span><span class="circle filled"></span>
+          <span class="circle filled"></span><span class="circle filled"></span>
+          <span class="circle filled"></span>
+        </div>
+        <p class="lang-level">اللغة الأم</p>
+      </div>
+      <div class="lang-card" data-aos="flip-up" data-aos-delay="250">
+        <div class="lang-icon"><i class="fas fa-globe"></i></div>
+        <h3 class="lang-name">اللغة الإنجليزية</h3>
+        <div class="lang-circles">
+          <span class="circle filled"></span><span class="circle filled"></span>
+          <span class="circle filled"></span><span class="circle empty"></span>
+          <span class="circle empty"></span>
+        </div>
+        <p class="lang-level">مقبول</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer id="footer">
+  <div class="footer-content">
+    <p class="footer-name">محمد عادل أمين</p>
+    <p class="footer-role">إنتاج محتوى التعليم الإلكتروني | مصمم جرافيك</p>
+    <div class="footer-contact">
+      <span><i class="fas fa-phone"></i> 01119871227</span>
+      <span><i class="fas fa-map-marker-alt"></i> القاهرة، مصر</span>
+    </div>
+    <p class="footer-copy">© 2025 جميع الحقوق محفوظة</p>
+  </div>
+</footer>
+
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+/* ================================================
+   JAVASCRIPT — كل التفاعلية في مكان واحد
+   ================================================ */
+
+// AOS Init
+AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 80 });
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.querySelector('.nav-links');
+navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// Active nav on scroll
+const sections   = document.querySelectorAll('section[id]');
+const navAnchors = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) cur = s.id; });
+  navAnchors.forEach(a => {
+    a.style.color = '';
+    a.style.background = '';
+    if (a.getAttribute('href') === '#' + cur) {
+      a.style.color = 'var(--gold)';
+      a.style.background = 'rgba(201,168,76,0.15)';
+    }
+  });
+});
+
+// Typed text
+const phrases = ['إنتاج محتوى التعليم الإلكتروني', 'مصمم جرافيك محترف', 'طالب تكنولوجيا التعليم الرقمي'];
+let pIdx = 0, cIdx = 0, del = false;
+const typedEl = document.querySelector('.typed-text');
+function typeWriter() {
+  const cur = phrases[pIdx];
+  if (del) {
+    typedEl.textContent = cur.substring(0, cIdx--);
+    if (cIdx < 0) { del = false; pIdx = (pIdx + 1) % phrases.length; cIdx = 0; setTimeout(typeWriter, 400); return; }
+    setTimeout(typeWriter, 60);
+  } else {
+    typedEl.textContent = cur.substring(0, cIdx++);
+    if (cIdx > cur.length) { del = true; setTimeout(typeWriter, 2000); return; }
+    setTimeout(typeWriter, 80);
+  }
+}
+setTimeout(typeWriter, 800);
+
+// Progress bars
+const progressObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => { e.target.style.width = e.target.getAttribute('data-width') + '%'; }, 200);
+      progressObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.progress-fill').forEach(el => progressObserver.observe(el));
+
+// Timeline highlight
+const cardObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    e.target.style.borderColor = e.isIntersecting ? 'rgba(201,168,76,0.35)' : 'rgba(13,43,85,0.06)';
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.timeline-card').forEach(c => cardObs.observe(c));
+
+// Parallax on hero shapes
+window.addEventListener('mousemove', e => {
+  const xR = (e.clientX / window.innerWidth - 0.5) * 20;
+  const yR = (e.clientY / window.innerHeight - 0.5) * 20;
+  document.querySelectorAll('.shape').forEach((s, i) => {
+    s.style.transform = `translate(${xR * (i+1) * 0.6}px, ${yR * (i+1) * 0.6}px)`;
+  });
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const t = document.querySelector(this.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+</script>
+</body>
+</html>
